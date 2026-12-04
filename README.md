@@ -18,6 +18,18 @@ single line, no stray whitespace, valid UTF-8), then writes it to
 `/output/entry.txt` (UTF-8, mode 0644). If validation fails it exits
 non-zero and writes nothing. Repeated runs are byte-identical.
 
+Before writing anything, `validate()` checks the entry against the
+competition gate: it must be a non-empty string of at most 140
+characters, a single line with no line breaks, tabs, or other control
+characters, with no non-printable characters and no leading or
+trailing whitespace, and it must encode as valid UTF-8. Any failure
+prints the reason to stderr and the program exits non-zero without
+creating or touching the output file, so a bad entry can never be
+submitted. Because the output is fixed by the entry constant alone —
+no timestamps, no randomness, no environment input — every run writes
+the exact same bytes, which is what makes the result deterministic and
+reproducible.
+
 Run it locally with:
 
 ```sh
